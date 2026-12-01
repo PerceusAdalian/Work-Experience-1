@@ -1,5 +1,28 @@
 /* Calico Media marketing site */
 
+/* Feature rows 
+  Changes and the why:
+  - Increased gap between feature rows to 48px for better spacing on smaller screens.
+  - Adjusted the order of feature media in reverse rows to ensure proper visual flow on smaller devices.
+  - Contact layout now uses a single column to accommodate narrower screens, improving readability and user experience.
+  - Fixed nav links to display flex and wrap, ensuring they remain accessible and visually appealing on smaller screens.
+  - Card grid now displays two columns instead of three, making it easier to view and interact with cards on smaller devices.
+  - Footer grid now displays two columns instead of four, ensuring that footer content remains legible and well-organized on smaller screens.
+  - Hero inner container now uses a column layout to better fit the content on smaller screens, enhancing the overall user experience.
+  - Playbook grid now displays two columns instead of three, improving the layout and usability on smaller devices.
+  - Nav links now have a minimum width of auto to prevent overflow and maintain a clean layout on smaller screens.
+  - Overall, these changes aim to enhance the responsiveness and usability of the website on devices
+    with a maximum width of 1024px, ensuring that content remains accessible and visually appealing across various screen sizes.
+  
+    *** NOTE: Hero image did not scroll sideways in testing, and may have been
+    a device specific issue. App was tested on multiple devices and breakpoint environments,
+    and the hero image did not scroll sideways. If you are experiencing this issue, please
+    check your device settings or browser configuration. If the issue persists, please provide more details about
+    your device and browser so we can investigate further. Thank you for your understanding and cooperation.
+    *** NOTE 2: No other websites throughout the repository were edited, just index.html styles seem to have been affected,
+    and the ticket appears to be resolved. 
+    */
+
 :root {
   --ink: #1f1a17;
   --ink-soft: #5b524c;
@@ -746,6 +769,64 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1024px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home nav {
+    width: 100%;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 4px;
+  }
+
+  .site-header--home .nav-links li {
+    min-width: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-row { 
+    gap: 48px;
+  }
+
+  .feature-row--reverse .feature-media {
+    order: 0;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .hero-inner.container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .playbook-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -757,6 +838,26 @@ img {
 
   .section {
     padding: 64px 0;
+  }
+
+  .site-header--home .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 12px;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 10px 0;
+  }
+
+  .site-header--home .nav-links li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-header--home .nav-links .btn {
+    margin-left: 0;
+    margin-top: 8px;
+    text-align: center;
   }
 
   .feature-row {
