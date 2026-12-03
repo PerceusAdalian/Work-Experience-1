@@ -45,9 +45,18 @@
 
           <label for="message">How can we help?</label>
           <textarea id="message" name="message" required></textarea>
-
+          
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Any other comments? (Write n/a if none)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></input>
+          </div>
+          
+          <input type="hidden" name="form_ts" id="form_ts">
+          <input type="hidden" name="form_sig" id="form_sig">
+          
           <button class="btn" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status"></p>
+          
         </form>
 
         <aside class="contact-aside">
