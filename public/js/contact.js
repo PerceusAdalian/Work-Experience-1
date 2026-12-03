@@ -1,6 +1,17 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+async function loadToken() {
+  try {
+    const response = await fetch('/contact/token', { cache: 'no-store' });
+    const {ts, sig} = await response.json();
+    form.elements.form_ts.value = ts;
+    form.elements.form_sig.value = sig;
+  } catch (_) { }
+}
+
+loadToken();
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -24,6 +35,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset();
+    loadToken();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
   } catch (error) {
